@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set active_page = "application" %}
+
+{% block content %}
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Track Application</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Track Application</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="form-card modern-form">
+                        <h3>Search Application Status</h3>
+                        <p style="text-align: center; color: var(--color-neutral-500); margin-bottom: var(--space-6);">Enter your Application ID to check the current status of your application.</p>
+                        <form action="#" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Application ID</label>
+                                <input type="text" name="application_code" placeholder="Enter Application ID" class="form-control" required>
+                            </div>
+                            <input type="submit" value="Search" name="search" class="btn-submit">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

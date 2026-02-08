@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set active_page = "services" %}
+
+{% block content %}
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Mutual Funds &amp; Pure Term</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}#newservices">Services</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Mutual Funds &amp; Pure Term</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <!-- Service Tabs -->
+            <div class="service-tabs">
+                <a href="{{ url_for('home_loan') }}">Home Loan</a>
+                <a href="{{ url_for('mutual') }}" class="active">Mutual Funds &amp; Pure Term</a>
+                <a href="{{ url_for('real') }}">Real Estate</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <div class="service-detail-card__image">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="service-detail-card__content">
+                            <h3>Mutual Funds &amp; Pure Term Insurance</h3>
+                            <p>We do not promote specific company or product. We advise based on your financial strength, future Financial Goal, considering your risk appetite.</p>
+                            <div class="speciality-box">
+                                <h5><i class="bi bi-star-fill text-accent"></i> Our Speciality</h5>
+                                <p>Client's financial goal oriented approach with simple, understandable communication to the client.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

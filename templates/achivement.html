@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set active_page = "achivement" %}
+
+{% block content %}
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Achievement</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Achievement</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Achievements</h2>
+                <p>Celebrating milestones and success stories</p>
+            </div>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    <div class="achievement-card__image">
+                        <i class="bi bi-trophy-fill"></i>
+                    </div>
+                    <div class="achievement-card__info">
+                        <h4 class="achievement-card__name">Swapnil Nikam</h4>
+                        <p class="achievement-card__desc">1 Cr disbursed in First week. Lakhpathy by Jan 22</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

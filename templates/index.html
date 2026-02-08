@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% set active_page = "home" %}
+
+{% block content %}
+    <!-- Hero Banner -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero__content">
+                <div id="top" class="callbacks_container">
+                    <ul class="rslides" id="slider3">
+                        <li>
+                            <h1 class="hero__title">Welcome to <span>SNC Financial</span> Consulting</h1>
+                            <p class="hero__text">A trusted organisation providing consulting on financial products: Home Loan, Business Loan, Mutual Fund, Pure Term Insurance &amp; other financial assets. The Promoter comes with rich experience of 20 Years with various corporates.</p>
+                            <a href="#newservices" class="btn-accent scroll">Explore Our Services</a>
+                        </li>
+                        <li>
+                            <h1 class="hero__title">Trusted <span>Banking Partners</span></h1>
+                            <p class="hero__text">We are partnered with major Home Loan institutions like State Bank of India, HDFC, AXIS, BOB &amp; ICICI Bank.</p>
+                            <a href="{{ url_for('home_loan') }}" class="btn-accent">Learn About Home Loans</a>
+                        </li>
+                        <li>
+                            <h1 class="hero__title">Commitment &amp; <span>Transparency</span></h1>
+                            <p class="hero__text">Our Commitment, Transparency, Knowledge, Ethical Value, Professionalism, Post Sales Service coupled with Tech support makes us positively different. Doorstep Service, Ease of Process with quick response &amp; least Turn-around Time.</p>
+                            <a href="#contact" class="btn-accent scroll">Contact Us Today</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="newservices">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Services</h2>
+                <p>Comprehensive financial solutions tailored to your needs</p>
+            </div>
+            <div class="services-grid">
+                <a href="{{ url_for('home_loan') }}" class="service-card">
+                    <div class="service-card__icon">
+                        <i class="bi bi-house-door-fill"></i>
+                    </div>
+                    <h4>Home Loan</h4>
+                    <p>We provide services to suit your requirement to ensure faster disbursement, ease of documentation, higher funding, with best rate of interest.</p>
+                </a>
+                <a href="{{ url_for('mutual') }}" class="service-card">
+                    <div class="service-card__icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h4>Mutual Funds &amp; Pure Term</h4>
+                    <p>We advise based on your financial strength, future Financial Goal, considering your risk appetite. No specific company or product promotion.</p>
+                </a>
+                <a href="{{ url_for('real') }}" class="service-card">
+                    <div class="service-card__icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h4>Real Estate</h4>
+                    <p>Resale properties guidance with focus on legality, investment orientation, comfortability, safety &amp; property sentiments within your budget.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <a href="{{ url_for('static', filename='admin/uploads/galary/STRI_P_10021011106360_0001.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/STRI_P_10021011106360_0001.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/22.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/22.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/32.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/32.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/42.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/42.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/51.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/51.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/61.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/61.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+                <a href="{{ url_for('static', filename='admin/uploads/galary/72.jpg') }}" class="gallery-item sb" title="Event">
+                    <img src="{{ url_for('static', filename='admin/uploads/galary/72.jpg') }}" alt="Gallery" class="img-fluid" />
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Team</h2>
+                <p>Meet the experienced professionals behind SNC Financial</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-card__image">
+                        <img src="{{ url_for('static', filename='images/t1.jpg') }}" alt="Narasimhan L S" />
+                    </div>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Narasimhan L S</h4>
+                        <p class="team-card__role">Promoter</p>
+                        <p class="team-card__desc">Into Financial Consulting &amp; Advisory over half decade - Expert in Home Loan, Business Loan &amp; other investment products. With his experience, able to provide professional advice, service &amp; value against trust of the client.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card__image">
+                        <img src="{{ url_for('static', filename='images/t2.jpg') }}" alt="Sushma Lyall" />
+                    </div>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Sushma Lyall</h4>
+                        <p class="team-card__role">Head of Operations</p>
+                        <p class="team-card__desc">Our Company's backbone, heading operations with prior experience in Legal &amp; Licensing of 14 years with Bajaj Life Insurance Co Ltd. Ensures smooth functioning and delivers commitment to clients.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card__image">
+                        <img src="{{ url_for('static', filename='images/shankarimgneww.jpg') }}" alt="Shankar" />
+                    </div>
+                    <div class="team-card__info">
+                        <h4 class="team-card__name">Shankar</h4>
+                        <p class="team-card__role">Pre &amp; Post Sales Coordination</p>
+                        <p class="team-card__desc">Our company's pillar, heading Pre &amp; Post sales coordination with clients and associates. With prior experience at SBI Life for 7 years, maintains high service standards and customer delight.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Testimonials</h2>
+            </div>
+            <ul id="flexiselDemo1">
+                <li>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-card__quote">
+                                <p>Our association with the founder of SNC financial consulting Mr.Narasimhan is almost 5 Years. I still remember it was Feb 2015 when we wanted to transfer our home loan from Axis to SBI Max Gain. Knowing the history of SBI; I thought that it might take forever to get this done. But luck favoured me when I met a very knowledgeable, highly supportive, seasoned customer success Manager, Mr.Narasimhan. He and his team member - Shankar did this for us. We were so pleasantly surprised to see this home loan transfer happened in no time.</p>
+                            </div>
+                            <div class="testimonial-card__author">
+                                <img src="{{ url_for('static', filename='images/test1.png') }}" alt="Parijat Jamdar" />
+                                <div class="testimonial-card__author-info">
+                                    <h5>Parijat Jamdar</h5>
+                                    <p>Digital Practice Leader</p>
+                                    <span>Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-card__quote">
+                                <p>I transferred my home loan from LIC HFL to SBI, considering the Max gain facility and the competitive ROI. My property was in Mumbai and I was looking for HL from Pune branch. That's when I met Mr.Narasimhan. His politeness and reachability, I never felt the actual pain of getting home loan transferred for a property at other location. Since this association with SBI, I have been in better state of mind for the HL that I owe now.</p>
+                            </div>
+                            <div class="testimonial-card__author">
+                                <img src="{{ url_for('static', filename='images/test2.png') }}" alt="Naveen Kharvi" />
+                                <div class="testimonial-card__author-info">
+                                    <h5>Naveen Kharvi</h5>
+                                    <p>Project Manager</p>
+                                    <span>Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-card__quote">
+                                <p>After strategic evaluation, SBI Home Loans are BEST in all terms. SBI bank has facility of part payment online. The loan processing is simple if you have correct documents and right contact like Mr.Narasimhan. He has guided in well manner with practical approach which makes process simple and gives ultimate satisfaction to customer. I recommend all new home loan applicants to join SBI.</p>
+                            </div>
+                            <div class="testimonial-card__author">
+                                <img src="{{ url_for('static', filename='images/test3.png') }}" alt="Tushar Shinde" />
+                                <div class="testimonial-card__author-info">
+                                    <h5>Tushar Shinde</h5>
+                                    <p>Corporate QA Manager</p>
+                                    <span>Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="testimonial-item">
+                        <div class="testimonial-card">
+                            <div class="testimonial-card__quote">
+                                <p>I would like to thank SBI Home Loan for helping me transfer my home loan from another bank where high rate of interest was charged with various conditions. With SBI I not only got low rate of interest but was delighted with customer service support. I am thankful to Mr. Narasimhan &amp; his team in getting the loan transferred with ease &amp; their coordination with various entities.</p>
+                            </div>
+                            <div class="testimonial-card__author">
+                                <img src="{{ url_for('static', filename='images/tes4.png') }}" alt="Maj.Shailendranath" />
+                                <div class="testimonial-card__author-info">
+                                    <h5>Maj. Shailendranath</h5>
+                                    <p>Senior General Manager</p>
+                                    <span>Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="form-card modern-form">
+                        <h3>Send Us a Message</h3>
+                        <form action="#" method="post">
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" name="name" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mobile</label>
+                                <input type="text" name="mobile" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Your Message</label>
+                                <textarea name="message" class="form-control" required></textarea>
+                            </div>
+                            <input type="submit" value="Send Message" name="contact" class="btn-submit">
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="contact-info">
+                        <h4>Get In Touch</h4>
+                        <div class="contact-info__item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <p>+91 8308801887<br>+91 9689918033</p>
+                        </div>
+                        <div class="contact-info__item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <p><a href="mailto:loans@sncfinancialconsulting.in">loans@sncfinancialconsulting.in</a></p>
+                        </div>
+                        <h4 class="mt-5">Follow Us</h4>
+                        <ul class="social-links">
+                            <li><a href="#"><i class="bi bi-facebook"></i></a></li>
+                            <li><a href="#"><i class="bi bi-twitter-x"></i></a></li>
+                            <li><a href="#"><i class="bi bi-linkedin"></i></a></li>
+                            <li><a href="#"><i class="bi bi-whatsapp"></i></a></li>
+                        </ul>
+                        <div class="mt-5">
+                            <img src="{{ url_for('static', filename='images/bb.jpg') }}" alt="SNC Financial" class="img-fluid" style="border-radius: var(--radius-lg);" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

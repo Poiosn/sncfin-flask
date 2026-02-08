@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set active_page = "services" %}
+
+{% block content %}
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Home Loan</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}#newservices">Services</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Home Loan</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <!-- Service Tabs -->
+            <div class="service-tabs">
+                <a href="{{ url_for('home_loan') }}" class="active">Home Loan</a>
+                <a href="{{ url_for('mutual') }}">Mutual Funds &amp; Pure Term</a>
+                <a href="{{ url_for('real') }}">Real Estate</a>
+            </div>
+
+            <!-- New Property & Resale -->
+            <div class="service-detail-card">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <div class="service-detail-card__image">
+                            <i class="bi bi-house-door-fill"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="service-detail-card__content">
+                            <h3>New Property &amp; Resale</h3>
+                            <p>Home loan for buying new flat from Builder or buying Resale from Seller (Flat Owner).</p>
+                            <p>We provide services to suit your requirement to ensure, faster disbursement, ease of documentation, higher funding, with best rate of interest.</p>
+                            <div class="speciality-box">
+                                <h5><i class="bi bi-star-fill text-accent"></i> Our Speciality</h5>
+                                <p>Eligibility letter same day &amp; sanction letter within 2 days. Sanction letter while choosing property enables you for better bargain. Thorough legality check &amp; property evaluation before signing the agreement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Balance Transfer -->
+            <div class="service-detail-card">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <div class="service-detail-card__image">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="service-detail-card__content">
+                            <h3>Balance Transfer</h3>
+                            <p>Balance Transfer or Take over is a process, wherein the borrower transfers home loan from current bank to other bank for various benefits like reduction in home loan interest, increase or decrease tenure, or taking higher top up.</p>
+                            <div class="speciality-box">
+                                <h5><i class="bi bi-star-fill text-accent"></i> Our Speciality</h5>
+                                <p>Advising on the best bank to suit your requirement. Entire process is supported by us, including handling all the third parties to the contract like builder, housing society, current bank, etc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

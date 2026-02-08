@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set active_page = "update" %}
+
+{% block content %}
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Latest Updates</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Latest Updates</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <!-- Update 1 -->
+            <div class="update-card">
+                <div class="row g-0">
+                    <div class="col-md-7">
+                        <div class="update-card__content">
+                            <p>SBI has launched Special Home Loan Scheme for Govt. Employees - SBI Home Loan Privilege &amp; Defence Personnel - SBI Home Loan Shaurya. Even few months before retirement, one can avail loan for 15+ years tenure.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="update-card__video">
+                            <iframe src="https://www.youtube.com/embed/apjnohVn2lA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update 2 -->
+            <div class="update-card">
+                <div class="row g-0">
+                    <div class="col-md-7">
+                        <div class="update-card__content">
+                            <p>SBI has designed Home Loan for NRI. Those NRI's who are abroad can apply from abroad. The process is well defined &amp; easy to follow. The loan can be availed easily, hassle free, subject to following the norms which are also simple. Please check the YouTube link for more details.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="update-card__video">
+                            <iframe src="https://www.youtube.com/embed/skcj9ri3lNU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update 3 -->
+            <div class="update-card">
+                <div class="row g-0">
+                    <div class="col-md-7">
+                        <div class="update-card__content">
+                            <p>GOOD NEWS FROM SBI HOME LOANS! Rate of interest starts from 8.0%*. Transfer your Home Loan to SBI &amp; save a huge amount of money.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="update-card__video">
+                            <div class="d-flex align-items-center justify-content-center h-100" style="background: var(--color-neutral-100); border-radius: var(--radius-md); min-height: 200px;">
+                                <i class="bi bi-play-circle" style="font-size: 3rem; color: var(--color-neutral-400);"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

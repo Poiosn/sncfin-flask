@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}SNC Financial Consulting{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="keywords" content="{% block keywords %}SNC Financial Consulting, Home Loan, Mutual Funds, Real Estate{% endblock %}" />
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Plugin CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/smoothbox.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jquery.desoslide.css') }}">
+    <!-- Custom Styles -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+
+{% block extra_styles %}{% endblock %}
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <ul class="top-bar__contact">
+                <li>
+                    <i class="bi bi-telephone-fill"></i> (+91) 8308801887
+                </li>
+                <li>
+                    <i class="bi bi-envelope-fill"></i>
+                    <a href="mailto:loans@sncfinancialconsulting.in">loans@sncfinancialconsulting.in</a>
+                </li>
+            </ul>
+            <ul class="top-bar__actions">
+                <li>
+                    <a href="{{ url_for('static', filename='admin/index.php/Login.html') }}" target="_blank">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#partnerModal">
+                        <i class="bi bi-people-fill"></i> Join As Partner
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('application_details') }}" target="_blank">
+                        <i class="bi bi-card-list"></i> Track Application
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#referModal">
+                        <i class="bi bi-gift-fill"></i> Refer &amp; Rewards
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('contact_link') }}">
+                        <i class="bi bi-check-square-fill"></i> Know Your Eligibility
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="site-navbar navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/Logo SNC.jpg') }}" alt="SNC Financial Consulting" class="img-fluid" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'home' %}active-link{% endif %}" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'services' %}active-link{% endif %}" href="{{ url_for('index') }}#newservices">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'gallery' %}active-link{% endif %}" href="{{ url_for('index') }}#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'team' %}active-link{% endif %}" href="{{ url_for('index') }}#team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'testimonials' %}active-link{% endif %}" href="{{ url_for('index') }}#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'update' %}active-link{% endif %}" href="{{ url_for('update') }}">Latest Updates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'achivement' %}active-link{% endif %}" href="{{ url_for('achivement') }}">Achievement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'contact' %}active-link{% endif %}" href="{{ url_for('index') }}#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Spacer for fixed navbar -->
+    <div id="navbar-spacer"></div>
+
+    {% block content %}{% endblock %}
+
+    <!-- Refer Friends Modal -->
+    <div class="modal fade" id="referModal" tabindex="-1" aria-labelledby="referModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="referModalLabel">Refer Your Friends</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3>Refer Your Friends</h3>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Your Name" required class="form-control">
+                        <input type="text" name="mobile" placeholder="Your Mobile" required class="form-control">
+                        <input type="text" name="friends_name" placeholder="Friend Name" required class="form-control">
+                        <input type="text" name="friends_mobile" placeholder="Friend Mobile" required class="form-control">
+                        <select class="form-control" name="type">
+                            <option value="">Select Type</option>
+                            <option value="Interested">Interested</option>
+                            <option value="Not Interested">Not Interested</option>
+                            <option value="Call Again">Call Again</option>
+                        </select>
+                        <input type="submit" name="refer" value="Submit" class="btn-submit">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join As Partner Modal -->
+    <div class="modal fade" id="partnerModal" tabindex="-1" aria-labelledby="partnerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="partnerModalLabel">Be a Member of Revenue</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3>Create a New Account</h3>
+                    <video controls>
+                        <source src="{{ url_for('static', filename='images/videoplayback.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <form action="#" method="post">
+                        <input type="text" name="name" placeholder="Name" required class="form-control">
+                        <input type="text" name="mobile" id="mobile" placeholder="Mobile" maxlength="10" required class="form-control">
+                        <input type="text" name="username" id="username" placeholder="Username" required class="form-control">
+                        <input type="password" name="password" placeholder="Password" required class="form-control">
+                        <input type="email" name="email" placeholder="Email address" required class="form-control">
+                        <input type="text" name="address" placeholder="Address (Optional)" class="form-control">
+                        <input type="submit" name="submit" value="Register" class="btn-submit">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Know Your Eligibility Modal -->
+    <div class="modal fade" id="eligibilityModal" tabindex="-1" aria-labelledby="eligibilityModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="eligibilityModalLabel">Know Your Eligibility</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3>Know Your Eligibility</h3>
+                    <form action="#" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="name" placeholder="Name As Per PAN" required class="form-control">
+                                <input type="date" name="dob" required class="form-control">
+                                <input type="text" name="mobile" placeholder="Mobile Number" required class="form-control">
+                                <input type="text" name="pan_num" placeholder="PAN Number (Optional)" class="form-control">
+                                <input type="text" name="gross_sal" placeholder="Borrower Gross Salary" required class="form-control">
+                                <input type="text" name="net_sal" placeholder="Borrower Net Salary" required class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="cee" placeholder="Borrower Current Existing EMI" required class="form-control">
+                                <input type="text" name="gross_sal_co" placeholder="Co-Borrower Gross Salary" class="form-control">
+                                <input type="text" name="net_sal_co" placeholder="Co-Borrower Net Salary" class="form-control">
+                                <input type="text" name="cee_co" placeholder="Co-Borrower Current Existing EMI" class="form-control">
+                                <input type="text" name="email" placeholder="Email ID" required class="form-control">
+                            </div>
+                        </div>
+                        <input type="submit" value="Submit" name="eligibility" class="btn-submit">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h3>Login to Your Account</h3>
+                    <form action="#" method="post">
+                        <input type="text" name="Username" placeholder="Username" required class="form-control">
+                        <input type="password" name="Password" placeholder="Password" required class="form-control">
+                        <input type="submit" value="Login" name="submit" class="btn-submit">
+                    </form>
+                    <div class="cta">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <h5>About SNC Financial</h5>
+                    <p>A trusted organisation providing consulting services with experience &amp; expertise on financial products: Home Loan, Business Loan, Mutual Fund, Pure Term Insurance &amp; other financial assets.</p>
+                    <ul class="footer-social">
+                        <li><a href="#"><i class="bi bi-facebook"></i></a></li>
+                        <li><a href="#"><i class="bi bi-twitter-x"></i></a></li>
+                        <li><a href="#"><i class="bi bi-linkedin"></i></a></li>
+                        <li><a href="#"><i class="bi bi-whatsapp"></i></a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}"><i class="bi bi-chevron-right"></i> Home</a></li>
+                        <li><a href="{{ url_for('index') }}#newservices"><i class="bi bi-chevron-right"></i> Services</a></li>
+                        <li><a href="{{ url_for('index') }}#gallery"><i class="bi bi-chevron-right"></i> Gallery</a></li>
+                        <li><a href="{{ url_for('update') }}"><i class="bi bi-chevron-right"></i> Updates</a></li>
+                        <li><a href="{{ url_for('achivement') }}"><i class="bi bi-chevron-right"></i> Achievement</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('home_loan') }}"><i class="bi bi-chevron-right"></i> Home Loan</a></li>
+                        <li><a href="{{ url_for('mutual') }}"><i class="bi bi-chevron-right"></i> Mutual Funds</a></li>
+                        <li><a href="{{ url_for('real') }}"><i class="bi bi-chevron-right"></i> Real Estate</a></li>
+                        <li><a href="{{ url_for('contact_link') }}"><i class="bi bi-chevron-right"></i> Know Your Eligibility</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5>Contact Us</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="bi bi-telephone-fill"></i>
+                            <span>+91 8308801887<br>+91 9689918033</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope-fill"></i>
+                            <span><a href="mailto:loans@sncfinancialconsulting.in">loans@sncfinancialconsulting.in</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SNC Financial Consulting. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/jquery-2.2.3.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/numscroller-1.0.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/responsiveslides.min.js') }}"></script>
+    <script>
+        $(function () {
+            $("#slider3").responsiveSlides({
+                auto: true, pager: true, nav: false, speed: 500,
+                namespace: "callbacks"
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/jquery.desoslide.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/jquery.flexisel.js') }}"></script>
+    <script>
+        $(window).load(function () {
+            $("#flexiselDemo1").flexisel({
+                visibleItems: 1, animationSpeed: 1000, autoPlay: false,
+                autoPlaySpeed: 3000, pauseOnHover: true,
+                enableResponsiveBreakpoints: true,
+                responsiveBreakpoints: {
+                    portrait: { changePoint: 480, visibleItems: 1 },
+                    landscape: { changePoint: 640, visibleItems: 1 },
+                    tablet: { changePoint: 768, visibleItems: 1 }
+                }
+            });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/move-top.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/easing.js') }}"></script>
+    <script>
+        jQuery(document).ready(function ($) {
+            // Handle ALL anchor links that point to #sections on the same page
+            $(document).on('click', 'a[href*="#"]', function (event) {
+                var hash = this.hash;
+                if (!hash) return;
+                // Only handle if we're on the same page or it's a pure hash link
+                var href = this.getAttribute('href');
+                var isExternal = href.indexOf('#') > 0 && !location.href.includes(href.split('#')[0]);
+                if (isExternal) return;
+                var target = $(hash);
+                if (target.length) {
+                    event.preventDefault();
+                    var navHeight = $('.site-navbar').outerHeight() || 80;
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - navHeight - 10
+                    }, 800, 'easeOutQuart');
+                    // Close mobile menu if open
+                    var navCollapse = $('#mainNav');
+                    if (navCollapse.hasClass('show')) {
+                        bootstrap.Collapse.getInstance(navCollapse[0])?.hide();
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $().UItoTop({ easingType: 'easeOutQuart' });
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/smoothbox.jquery2.js') }}"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Fixed header: top bar + navbar stacking, spacer, scroll shadow -->
+    <script>
+        (function () {
+            var topBar = document.querySelector('.top-bar');
+            var navbar = document.querySelector('.site-navbar');
+            var spacer = document.getElementById('navbar-spacer');
+            function layoutHeader() {
+                var topBarH = topBar.offsetHeight;
+                navbar.style.top = topBarH + 'px';
+                var totalH = topBarH + navbar.offsetHeight;
+                spacer.style.height = totalH + 'px';
+                document.documentElement.style.scrollPaddingTop = totalH + 'px';
+            }
+            layoutHeader();
+            window.addEventListener('resize', layoutHeader, { passive: true });
+            var ticking = false;
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        if (window.scrollY > 50) {
+                            navbar.classList.add('scrolled');
+                        } else {
+                            navbar.classList.remove('scrolled');
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
+    </script>
+</body>
+</html>
