@@ -1693,61 +1693,34 @@ img {
 }
 
 /* ----------------------------------------
-   19. Back-to-Top
-   ---------------------------------------- */
-#toTop {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-primary-700) 100%);
-  color: var(--color-white);
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--text-xl);
-  cursor: pointer;
-  z-index: 999;
-  opacity: 0.9;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  border: none;
-  box-shadow: 0 4px 20px rgba(0, 32, 130, 0.3);
-  text-decoration: none;
-}
-
-#toTop:hover {
-  opacity: 1;
-  transform: translateY(-5px);
-  box-shadow: 0 8px 30px rgba(0, 32, 130, 0.4);
-  color: var(--color-white);
-  background: linear-gradient(135deg, var(--color-accent-400) 0%, var(--color-accent-500) 100%);
-}
-
-#toTopHover {
-  display: none;
-}
-
-/* ----------------------------------------
-   20. Responsive: Tablet (max-width: 991px)
+   19. Responsive: Tablet (max-width: 991px)
    ---------------------------------------- */
 @media (max-width: 991px) {
   .hero {
-    min-height: 450px;
+    min-height: 400px;
   }
 
   .hero__title {
     font-size: var(--text-4xl);
   }
 
+  .hero__text {
+    font-size: var(--text-base);
+    max-width: 100%;
+  }
+
   .services-grid,
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
   }
 
   .top-bar__actions {
     display: none;
+  }
+
+  .top-bar .container {
+    justify-content: center;
   }
 
   .service-tabs {
@@ -1761,92 +1734,135 @@ img {
   .nbs-flexisel-inner {
     margin: 0 45px;
   }
-}
 
-/* ----------------------------------------
-   21. Responsive: Mobile (max-width: 767px)
-   ---------------------------------------- */
-@media (max-width: 767px) {
-  .hero {
-    min-height: 400px;
+  /* Mobile nav menu */
+  .site-navbar .navbar-collapse {
+    background: var(--color-white);
+    border-top: 1px solid var(--color-neutral-100);
+    padding: var(--space-2) 0;
   }
 
-  .hero__title {
-    font-size: var(--text-3xl);
+  .site-navbar .nav-link {
+    padding: var(--space-3) var(--space-4) !important;
+    border-bottom: 1px solid var(--color-neutral-50);
   }
 
-  .hero__text {
-    font-size: var(--text-base);
+  .site-navbar .nav-link::after {
+    display: none;
   }
 
-  .section-heading h2 {
-    font-size: var(--text-3xl);
+  .site-navbar .nav-link:hover,
+  .site-navbar .nav-link.active-link {
+    background: var(--color-neutral-50);
   }
 
-  .services-grid,
-  .team-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .testimonial-card {
-    padding: var(--space-6);
-  }
-
-  .form-card {
-    padding: var(--space-6);
-  }
-
-  .site-footer .row > div {
-    margin-bottom: var(--space-8);
+  /* Service detail cards stack nicely */
+  .service-detail-card__image {
+    min-height: 200px;
   }
 
   .service-detail-card__content {
     padding: var(--space-6);
   }
 
-  .top-bar__contact {
-    flex-direction: column;
-    gap: var(--space-1);
-    font-size: var(--text-xs);
+  /* Section padding reduce */
+  .services-section,
+  .gallery-section,
+  .team-section,
+  .testimonials-section,
+  .contact-section {
+    padding: var(--space-16) 0;
   }
 
-  .top-bar .container {
-    justify-content: center;
+  .section-heading {
+    margin-bottom: var(--space-8);
   }
 
-  .page-hero {
-    padding: var(--space-12) 0 var(--space-8);
-  }
-
-  .page-hero h1 {
-    font-size: var(--text-2xl);
-  }
-
-  .update-card__content {
-    padding: var(--space-6);
-  }
-
-  .nbs-flexisel-inner {
-    margin: 0 35px;
+  /* Footer columns */
+  .site-footer .row > div {
+    margin-bottom: var(--space-6);
   }
 }
 
 /* ----------------------------------------
-   22. Responsive: Small (max-width: 480px)
+   20. Responsive: Mobile (max-width: 767px)
    ---------------------------------------- */
-@media (max-width: 480px) {
+@media (max-width: 767px) {
+  /* Top bar compact */
+  .top-bar {
+    padding: var(--space-1) 0;
+  }
+
+  .top-bar__contact {
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--text-xs);
+    width: 100%;
+    text-align: center;
+  }
+
+  .top-bar__contact li {
+    justify-content: center;
+  }
+
+  /* Navbar */
+  .site-navbar .navbar-brand img {
+    height: 40px;
+  }
+
+  .site-navbar .navbar-toggler {
+    padding: 4px 8px;
+    font-size: var(--text-sm);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 350px;
+  }
+
+  .hero__content {
+    padding: var(--space-6) 0;
+  }
+
   .hero__title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero__text {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-6);
+    line-height: 1.6;
+  }
+
+  .btn-accent,
+  .btn-primary-custom,
+  .btn-outline-light-custom {
+    padding: 12px 24px;
+    font-size: var(--text-xs);
+    width: 100%;
+    text-align: center;
+  }
+
+  .callbacks_tabs {
+    margin: var(--space-4) 0 0;
+    justify-content: center;
+  }
+
+  /* Section headings */
+  .section-heading h2 {
     font-size: var(--text-2xl);
   }
 
-  .gallery-grid {
-    grid-template-columns: 1fr;
+  .section-heading p {
+    font-size: var(--text-sm);
   }
 
+  .section-heading {
+    margin-bottom: var(--space-8);
+  }
+
+  /* Sections padding */
   .services-section,
   .gallery-section,
   .team-section,
@@ -1855,14 +1871,297 @@ img {
     padding: var(--space-12) 0;
   }
 
+  /* Grids single column */
+  .services-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  /* Service cards */
+  .service-card {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .service-card__icon {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .service-card h4 {
+    font-size: var(--text-lg);
+  }
+
+  /* Team cards */
+  .team-card__image {
+    height: 220px;
+  }
+
+  .team-card__info {
+    padding: var(--space-5);
+  }
+
+  .team-card__name {
+    font-size: var(--text-lg);
+  }
+
+  .team-card__desc {
+    font-size: var(--text-xs);
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: var(--space-5);
+  }
+
+  .testimonial-card__quote {
+    padding-left: var(--space-6);
+    margin-bottom: var(--space-4);
+  }
+
+  .testimonial-card__quote::before {
+    font-size: 2.5rem;
+  }
+
+  .testimonial-card__quote p {
+    font-size: var(--text-xs);
+    line-height: 1.7;
+  }
+
+  .testimonial-card__author img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .testimonial-card__author-info h5 {
+    font-size: var(--text-sm);
+  }
+
+  .testimonial-card__author-info p {
+    font-size: var(--text-xs);
+  }
+
+  .nbs-flexisel-inner {
+    margin: 0 30px;
+  }
+
+  .nbs-flexisel-nav-left,
+  .nbs-flexisel-nav-right {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nbs-flexisel-nav-left::after,
+  .nbs-flexisel-nav-right::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Contact */
+  .contact-info h4 {
+    font-size: var(--text-xl);
+  }
+
+  /* Forms */
+  .form-card {
+    padding: var(--space-5);
+  }
+
+  .form-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .modern-form .form-control {
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .modern-form .btn-submit {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  /* Page hero */
+  .page-hero {
+    padding: var(--space-10) 0 var(--space-8);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-2xl);
+  }
+
+  /* Service pages */
+  .service-tabs {
+    gap: var(--space-2);
+  }
+
   .service-tabs a {
     flex: 1;
     text-align: center;
     padding: var(--space-2) var(--space-3);
     font-size: var(--text-xs);
+    min-width: 0;
+  }
+
+  .service-detail-card__content {
+    padding: var(--space-5);
+  }
+
+  .service-detail-card__content h3 {
+    font-size: var(--text-xl);
   }
 
   .service-detail-card__image {
-    min-height: 200px;
+    min-height: 160px;
+    padding: var(--space-6);
+  }
+
+  .service-detail-card__image i {
+    font-size: 4rem;
+  }
+
+  .speciality-box {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  /* Update cards */
+  .update-card__content {
+    padding: var(--space-5);
+  }
+
+  .update-card__video {
+    padding: var(--space-3);
+  }
+
+  /* Achievement */
+  .achievement-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .achievement-card__image {
+    height: 200px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: var(--space-10) 0 0;
+  }
+
+  .site-footer .row > div {
+    margin-bottom: var(--space-6);
+  }
+
+  .site-footer h5 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-6);
+    padding: var(--space-4) 0;
+  }
+
+  /* Modals */
+  .modal .modal-body {
+    padding: var(--space-5);
+  }
+
+  .modal .modal-body h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+  }
+
+  .modal .modal-body .form-control {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .modal .modal-body .btn-submit {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-xs);
+  }
+}
+
+/* ----------------------------------------
+   21. Responsive: Small (max-width: 480px)
+   ---------------------------------------- */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 300px;
+  }
+
+  .hero__title {
+    font-size: var(--text-xl);
+  }
+
+  .hero__text {
+    font-size: var(--text-xs);
+  }
+
+  .section-heading h2 {
+    font-size: var(--text-xl);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .gallery-item {
+    aspect-ratio: 16 / 10;
+  }
+
+  .service-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .service-card__icon {
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+  }
+
+  .team-card__image {
+    height: 180px;
+  }
+
+  .form-card {
+    padding: var(--space-4);
+  }
+
+  .page-hero {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .page-hero h1 {
+    font-size: var(--text-xl);
+  }
+
+  .nbs-flexisel-inner {
+    margin: 0 0;
+  }
+
+  .nbs-flexisel-nav-left,
+  .nbs-flexisel-nav-right {
+    display: none;
+  }
+
+  .testimonial-card {
+    padding: var(--space-4);
+  }
+
+  .testimonial-card__author {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-2);
   }
 }
